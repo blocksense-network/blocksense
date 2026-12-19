@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Install Nix
-        uses: metacraft-labs/nixos-modules/.github/install-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
           substituters: ${{ vars.SUBSTITUTERS }}
@@ -69,7 +69,7 @@ jobs:
           permission-contents: read
 
       - name: Install Nix
-        uses: metacraft-labs/nixos-modules/.github/install-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
           substituters: ${{ vars.SUBSTITUTERS }}
@@ -98,7 +98,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Install Nix
-        uses: metacraft-labs/nixos-modules/.github/install-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
           substituters: ${{ vars.SUBSTITUTERS }}
@@ -126,7 +126,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Install Nix
-        uses: metacraft-labs/nixos-modules/.github/install-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
           substituters: ${{ vars.SUBSTITUTERS }}
@@ -153,7 +153,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Install Nix
-        uses: metacraft-labs/nixos-modules/.github/install-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
           substituters: ${{ vars.SUBSTITUTERS }}
@@ -209,7 +209,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Install Nix
-        uses: metacraft-labs/nixos-modules/.github/install-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
           substituters: ${{ vars.SUBSTITUTERS }}
@@ -245,7 +245,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Install Nix
-        uses: metacraft-labs/nixos-modules/.github/install-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
           substituters: ${{ vars.SUBSTITUTERS }}
@@ -290,7 +290,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Install Nix
-        uses: metacraft-labs/nixos-modules/.github/install-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
           substituters: ${{ vars.SUBSTITUTERS }}
