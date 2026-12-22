@@ -197,8 +197,12 @@ jobs:
             ']}' >> $GITHUB_OUTPUT
           fi
 
-  build-nix-environments-and-push-to-attic:
-    name: Build Nix Environments and push to Attic
+  # Pull requests, the merge queue and manual runs build the Nix environments
+  # without pushing them: this workflow has no push trigger and holds no Attic
+  # push token. Publishing to the cache belongs in a job that runs only on a
+  # push to a protected branch.
+  build-nix-environments:
+    name: Build Nix Environments
     needs: set-runner-system-matrix
     timeout-minutes: 60
     strategy:
@@ -214,28 +218,11 @@ jobs:
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
           substituters: ${{ vars.SUBSTITUTERS }}
 
-      - name: Build Nix Environments and push to Attic
-        env:
-          ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
-          ATTIC_ENDPOINT: ${{ vars.ATTIC_ENDPOINT }}
-          ATTIC_CACHE: ${{ vars.ATTIC_CACHE }}
+      - name: Build Nix Environments
         run: |
           set -euo pipefail
-
-          if [[ -z "${ATTIC_TOKEN:-}" || -z "${ATTIC_ENDPOINT:-}" || -z "${ATTIC_CACHE:-}" ]]; then
-            echo "ATTIC_TOKEN, ATTIC_ENDPOINT, and ATTIC_CACHE are required for Attic pushes" >&2
-            exit 1
-          fi
-
-          mapfile -t outputs < <(
-            nix build --impure -L --print-out-paths \
-              .#{spin,spinWrapped,process-compose-environments.hermetic.all,process-compose-environments.with-local-cargo-artifacts.all,devShells.${{ matrix.system }}.default}
-          )
-
-          nix shell nixpkgs#attic-client -c \
-            attic login --set-default ci "$ATTIC_ENDPOINT" "$ATTIC_TOKEN"
-          nix shell nixpkgs#attic-client -c \
-            attic push --jobs 1 --ignore-upstream-cache-filter "$ATTIC_CACHE" "${outputs[@]}"
+          nix build --impure -L --no-link \
+            .#{spin,spinWrapped,process-compose-environments.hermetic.all,process-compose-environments.with-local-cargo-artifacts.all,devShells.${{ matrix.system }}.default}
 
   rust:
     timeout-minutes: 360
